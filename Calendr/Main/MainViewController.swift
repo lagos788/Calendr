@@ -1012,10 +1012,30 @@ class MainViewController: NSViewController {
         nextBtn.image = Icons.Calendar.next
         nextBtn.toolTip = Strings.Tooltips.Navigation.nextMonth
 
+        let navGroup = makeButtonGroup([prevBtn, resetBtn, nextBtn])
+
         return NSStackView(views: [
-            .spacer(width: 5), titleLabel, .spacer, prevBtn, resetBtn, nextBtn
+            .spacer(width: 5), titleLabel, .spacer, navGroup
         ])
-        .with(spacing: 0)
+        .with(spacing: 4)
+    }
+
+    /// Wraps a set of buttons in a visually grouped container with a subtle rounded background.
+    private func makeButtonGroup(_ buttons: [NSButton]) -> NSView {
+        let stack = NSStackView(views: buttons)
+        stack.spacing = 0
+
+        let box = NSBox()
+        box.boxType = .custom
+        box.cornerRadius = 7
+        box.borderWidth = 0
+        box.fillColor = NSColor.quaternaryLabelColor
+        box.contentViewMargins = NSSize(width: 2, height: 2)
+
+        let contentView = box.contentView!
+        contentView.addSubview(stack)
+        stack.edges(equalTo: contentView)
+        return box
     }
 
     private func makeToolBar() -> NSView {
