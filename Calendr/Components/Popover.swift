@@ -67,9 +67,7 @@ class Popover: NSObject, PopoverWindowDelegate {
 
         let contentView = contentViewController.view.forAutoLayout()
 
-        let container = NSVisualEffectView()
-        container.state = .active
-        container.maskImage = .mask(withCornerRadius: 12)
+        let container = PopoverSurface().makeView()
         container.addSubview(contentView)
         container.edges(equalTo: contentView)
 
@@ -256,22 +254,5 @@ private class PopoverWindow: NSPanel {
         }
 
         return position
-    }
-}
-
-private extension NSImage {
-
-    static func mask(withCornerRadius radius: CGFloat) -> NSImage {
-
-        let image = NSImage(size: NSSize(width: radius * 2, height: radius * 2), flipped: false) {
-            NSBezierPath(roundedRect: $0, xRadius: radius, yRadius: radius).fill()
-            NSColor.black.set()
-            return true
-        }
-
-        image.capInsets = NSEdgeInsets(top: radius, left: radius, bottom: radius, right: radius)
-        image.resizingMode = .stretch
-
-        return image
     }
 }

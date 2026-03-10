@@ -58,4 +58,16 @@ extension NSImage {
         paddedImage.unlockFocus()
         return paddedImage
     }
+
+    /// Creates a resizable rounded-corner mask image for use with NSVisualEffectView.
+    static func mask(withCornerRadius radius: CGFloat) -> NSImage {
+        let image = NSImage(size: NSSize(width: radius * 2, height: radius * 2), flipped: false) {
+            NSColor.black.setFill()
+            NSBezierPath(roundedRect: $0, xRadius: radius, yRadius: radius).fill()
+            return true
+        }
+        image.capInsets = NSEdgeInsets(top: radius, left: radius, bottom: radius, right: radius)
+        image.resizingMode = .stretch
+        return image
+    }
 }

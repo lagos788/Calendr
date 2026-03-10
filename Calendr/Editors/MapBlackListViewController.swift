@@ -47,6 +47,7 @@ struct MapBlackListView: ViewModelView {
             .buttonStyle(.plain)
             .font(.title)
             .padding()
+            .glassCard()
         }
         .frame(minWidth: 400, minHeight: 300)
     }
